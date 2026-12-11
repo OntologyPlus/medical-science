@@ -1,0 +1,109 @@
+id: https://medical-science.local/linkml/adverse_event
+name: adverse_event
+description: 不良事件字段级数据字典。MedDRA 仅以 URI 引用，不落地词典内容。
+version: 0.2.0
+
+imports:
+  - clinical_core
+
+classes:
+  AdverseEvent:
+    description: 临床试验不良事件
+    attributes:
+      subject_number:
+        range: string
+        required: true
+        description: 受试者编号
+        comments: 与中心编号组合后应在研究内唯一；保持跨次提交一致
+        examples:
+          - value: "001-099"
+        pattern: "^[A-Za-z0-9][A-Za-z0-9._/-]{0,49}$"
+      ae_name:
+        range: string
+        required: true
+        description: 不良事件名称（研究者报告术语）
+        comments: 填写研究者原始用语，不要用缩写代替完整事件名
+        examples:
+          - value: "头痛"
+      meddra_pt:
+        description: MedDRA Preferred Term 文本。仅引用外部术语，不替代授权词典。
+        comments: 有编码时优先填 PT 文本并保持与所用 MedDRA 版本一致
+        examples:
+          - value: "头痛"
+        any_of:
+          - range: string
+          - range: NullValueMenu
+      meddra_soc:
+        description: MedDRA System Organ Class 文本
+        any_of:
+          - range: string
+          - range: NullValueMenu
+      meddra_pt_code:
+        description: MedDRA PT 编码（不落地词典；仅校验形态）
+        comments: 仅填官方 8 位数字编码，不要自造编码
+        pattern: "^[0-9]{8}$"
+        any_of:
+          - range: string
+          - range: NullValueMenu
+      onset_date:
+        description: 发生日期
+        comments: ISO 日期 YYYY-MM-DD；不得晚于今天
+        examples:
+          - value: "2025-07-10"
+        any_of:
+          - range: date
+          - range: NullValueMenu
+        recommended: true
+      onset_precision:
+        range: string
+        pattern: "^(day|month|year|unknown)$"
+        description: 发生日期精度；非日级日期保留未知 TEAE 状态
+      worsened_at:
+        description: 既存不良事件明确加重的日期
+        any_of:
+          - range: date
+          - range: NullValueMenu
+      end_date:
+        description: 结束日期
+        any_of:
+          - range: date
+          - range: NullValueMenu
+      severity_grade:
+        description: CTCAE 分级
+        comments: 填 1–5；缺失时必须选择受控缺失值，不要留空
+        examples:
+          - value: "2"
+        any_of:
+          - range: AEGrade
+          - range: NullValueMenu
+        recommended: true
+      is_sae:
+        range: boolean
+        required: true
+        description: 是否严重不良事件
+        examples:
+          - value: "false"
+      relationship:
+        description: 与试验用药相关性
+        comments: 使用受控词表，不要自由文本
+        any_of:
+          - range: AERelationship
+          - range: NullValueMenu
+        recommended: true
+      outcome:
+        description: 转归
+        any_of:
+          - range: AEOutcome
+          - range: NullValueMenu
+      action_taken:
+        range: string
+        description: 对试验用药采取的措施
+      schema_version:
+        range: string
+        description: 写入本行的 schema 版本
+      validator_version:
+        range: string
+        description: 写入本行的校验器版本
+      template_version:
+        range: string
+        description: 写入本行的 EDC 模板版本

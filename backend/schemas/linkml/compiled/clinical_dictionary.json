@@ -1,0 +1,675 @@
+{
+  "validator_version": "0.1.0",
+  "schemas": [
+    {
+      "file": "adverse_event.yaml",
+      "id": "https://medical-science.local/linkml/adverse_event",
+      "name": "adverse_event",
+      "version": "0.2.0"
+    },
+    {
+      "file": "clinical_core.yaml",
+      "id": "https://medical-science.local/linkml/clinical_core",
+      "name": "clinical_core",
+      "version": "0.1.0"
+    },
+    {
+      "file": "laboratory.yaml",
+      "id": "https://medical-science.local/linkml/laboratory",
+      "name": "laboratory",
+      "version": "0.1.0"
+    }
+  ],
+  "enums": {
+    "NullValueMenu": {
+      "name": "NullValueMenu",
+      "description": "缺失值必须受控，禁止用空字符串表达不同语义",
+      "values": [
+        {
+          "value": "Not Applicable",
+          "description": "不适用（如男性无妊娠史）",
+          "meaning": "GENEPIO:0001619"
+        },
+        {
+          "value": "Not Collected",
+          "description": "应当采集但中心未采集",
+          "meaning": "GENEPIO:0001620"
+        },
+        {
+          "value": "Not Provided",
+          "description": "申办方或来源未提供",
+          "meaning": "GENEPIO:0001668"
+        },
+        {
+          "value": "Missing",
+          "description": "缺失且原因不明",
+          "meaning": "GENEPIO:0001618"
+        },
+        {
+          "value": "Restricted Access",
+          "description": "受限访问（如盲态）",
+          "meaning": "GENEPIO:0001810"
+        }
+      ]
+    },
+    "AEGrade": {
+      "name": "AEGrade",
+      "description": "CTCAE 严重程度分级（取值，非全量 CTCAE 词条）",
+      "values": [
+        {
+          "value": "1",
+          "description": "Grade 1 轻度",
+          "meaning": "NCIT:C41338"
+        },
+        {
+          "value": "2",
+          "description": "Grade 2 中度",
+          "meaning": "NCIT:C41337"
+        },
+        {
+          "value": "3",
+          "description": "Grade 3 重度",
+          "meaning": "NCIT:C41336"
+        },
+        {
+          "value": "4",
+          "description": "Grade 4 危及生命",
+          "meaning": "NCIT:C41335"
+        },
+        {
+          "value": "5",
+          "description": "Grade 5 死亡",
+          "meaning": "NCIT:C48275"
+        }
+      ]
+    },
+    "AERelationship": {
+      "name": "AERelationship",
+      "description": "与试验用药的相关性",
+      "values": [
+        {
+          "value": "definite",
+          "description": "肯定相关",
+          "meaning": null
+        },
+        {
+          "value": "probable",
+          "description": "很可能相关",
+          "meaning": null
+        },
+        {
+          "value": "possible",
+          "description": "可能相关",
+          "meaning": null
+        },
+        {
+          "value": "unlikely",
+          "description": "不太可能相关",
+          "meaning": null
+        },
+        {
+          "value": "not_related",
+          "description": "无关",
+          "meaning": null
+        }
+      ]
+    },
+    "AEOutcome": {
+      "name": "AEOutcome",
+      "description": "不良事件转归",
+      "values": [
+        {
+          "value": "recovered",
+          "description": "已恢复",
+          "meaning": null
+        },
+        {
+          "value": "recovering",
+          "description": "恢复中",
+          "meaning": null
+        },
+        {
+          "value": "not_recovered",
+          "description": "未恢复",
+          "meaning": null
+        },
+        {
+          "value": "fatal",
+          "description": "死亡",
+          "meaning": null
+        },
+        {
+          "value": "unknown",
+          "description": "未知",
+          "meaning": null
+        }
+      ]
+    },
+    "ClinicalSignificance": {
+      "name": "ClinicalSignificance",
+      "description": "实验室结果临床意义",
+      "values": [
+        {
+          "value": "CS",
+          "description": "有临床意义",
+          "meaning": null
+        },
+        {
+          "value": "NCS",
+          "description": "无临床意义",
+          "meaning": null
+        }
+      ]
+    },
+    "LabUnit": {
+      "name": "LabUnit",
+      "description": "常见实验室单位（可扩展）",
+      "values": [
+        {
+          "value": "U/L",
+          "description": "酶活性单位每升",
+          "meaning": null
+        },
+        {
+          "value": "IU/L",
+          "description": "国际单位每升",
+          "meaning": null
+        },
+        {
+          "value": "g/L",
+          "description": "克每升",
+          "meaning": null
+        },
+        {
+          "value": "g/dL",
+          "description": "克每分升",
+          "meaning": null
+        },
+        {
+          "value": "10^9/L",
+          "description": "10 的 9 次方每升",
+          "meaning": null
+        },
+        {
+          "value": "umol/L",
+          "description": "微摩尔每升",
+          "meaning": null
+        },
+        {
+          "value": "mmol/L",
+          "description": "毫摩尔每升",
+          "meaning": null
+        },
+        {
+          "value": "mg/dL",
+          "description": "毫克每分升",
+          "meaning": null
+        }
+      ]
+    },
+    "ICSRSeriousness": {
+      "name": "ICSRSeriousness",
+      "description": null,
+      "values": [
+        {
+          "value": "non_serious",
+          "description": "非严重",
+          "meaning": null
+        },
+        {
+          "value": "serious",
+          "description": "严重",
+          "meaning": null
+        }
+      ]
+    },
+    "ICSRCausality": {
+      "name": "ICSRCausality",
+      "description": null,
+      "values": [
+        {
+          "value": "certain",
+          "description": "肯定有关",
+          "meaning": null
+        },
+        {
+          "value": "probable",
+          "description": "很可能有关",
+          "meaning": null
+        },
+        {
+          "value": "possible",
+          "description": "可能有关",
+          "meaning": null
+        },
+        {
+          "value": "unlikely",
+          "description": "可能无关",
+          "meaning": null
+        },
+        {
+          "value": "conditional",
+          "description": "有条件的",
+          "meaning": null
+        },
+        {
+          "value": "unassessable",
+          "description": "无法评价",
+          "meaning": null
+        },
+        {
+          "value": "not_related",
+          "description": "无关",
+          "meaning": null
+        }
+      ]
+    },
+    "ICSRExpectedness": {
+      "name": "ICSRExpectedness",
+      "description": null,
+      "values": [
+        {
+          "value": "expected",
+          "description": "预期",
+          "meaning": null
+        },
+        {
+          "value": "unexpected",
+          "description": "非预期",
+          "meaning": null
+        }
+      ]
+    },
+    "ICSROutcome": {
+      "name": "ICSROutcome",
+      "description": null,
+      "values": [
+        {
+          "value": "recovered",
+          "description": "已恢复",
+          "meaning": null
+        },
+        {
+          "value": "recovering",
+          "description": "恢复中",
+          "meaning": null
+        },
+        {
+          "value": "not_recovered",
+          "description": "未恢复",
+          "meaning": null
+        },
+        {
+          "value": "fatal",
+          "description": "死亡",
+          "meaning": null
+        },
+        {
+          "value": "unknown",
+          "description": "未知",
+          "meaning": null
+        }
+      ]
+    }
+  },
+  "classes": {
+    "ProvenanceStamp": {
+      "name": "ProvenanceStamp",
+      "description": "导入/校验后写入的模板与校验器版本锚点",
+      "attributes": {
+        "schema_id": {
+          "range": "string",
+          "required": true
+        },
+        "schema_version": {
+          "range": "string",
+          "required": true,
+          "comments": "对应 LinkML schema 的 version",
+          "examples": [
+            {
+              "value": "0.1.0"
+            }
+          ]
+        },
+        "validator_version": {
+          "range": "string",
+          "required": true,
+          "examples": [
+            {
+              "value": "0.1.0"
+            }
+          ]
+        },
+        "template_version": {
+          "range": "string",
+          "required": true,
+          "comments": "EDC Listing 模板语义化版本（X=布局，Y=字段，Z=词表）",
+          "examples": [
+            {
+              "value": "listing-1.0.0"
+            }
+          ]
+        }
+      },
+      "enums_used": []
+    },
+    "AdverseEvent": {
+      "name": "AdverseEvent",
+      "description": "临床试验不良事件",
+      "attributes": {
+        "subject_number": {
+          "range": "string",
+          "required": true,
+          "description": "受试者编号",
+          "comments": "与中心编号组合后应在研究内唯一；保持跨次提交一致",
+          "examples": [
+            {
+              "value": "001-099"
+            }
+          ],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,49}$"
+        },
+        "ae_name": {
+          "range": "string",
+          "required": true,
+          "description": "不良事件名称（研究者报告术语）",
+          "comments": "填写研究者原始用语，不要用缩写代替完整事件名",
+          "examples": [
+            {
+              "value": "头痛"
+            }
+          ]
+        },
+        "meddra_pt": {
+          "description": "MedDRA Preferred Term 文本。仅引用外部术语，不替代授权词典。",
+          "comments": "有编码时优先填 PT 文本并保持与所用 MedDRA 版本一致",
+          "examples": [
+            {
+              "value": "头痛"
+            }
+          ],
+          "any_of": [
+            {
+              "range": "string"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "meddra_soc": {
+          "description": "MedDRA System Organ Class 文本",
+          "any_of": [
+            {
+              "range": "string"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "meddra_pt_code": {
+          "description": "MedDRA PT 编码（不落地词典；仅校验形态）",
+          "comments": "仅填官方 8 位数字编码，不要自造编码",
+          "pattern": "^[0-9]{8}$",
+          "any_of": [
+            {
+              "range": "string"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "onset_date": {
+          "description": "发生日期",
+          "comments": "ISO 日期 YYYY-MM-DD；不得晚于今天",
+          "examples": [
+            {
+              "value": "2025-07-10"
+            }
+          ],
+          "any_of": [
+            {
+              "range": "date"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ],
+          "recommended": true
+        },
+        "onset_precision": {
+          "range": "string",
+          "pattern": "^(day|month|year|unknown)$",
+          "description": "发生日期精度；非日级日期保留未知 TEAE 状态"
+        },
+        "worsened_at": {
+          "description": "既存不良事件明确加重的日期",
+          "any_of": [
+            {
+              "range": "date"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "end_date": {
+          "description": "结束日期",
+          "any_of": [
+            {
+              "range": "date"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "severity_grade": {
+          "description": "CTCAE 分级",
+          "comments": "填 1–5；缺失时必须选择受控缺失值，不要留空",
+          "examples": [
+            {
+              "value": "2"
+            }
+          ],
+          "any_of": [
+            {
+              "range": "AEGrade"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ],
+          "recommended": true
+        },
+        "is_sae": {
+          "range": "boolean",
+          "required": true,
+          "description": "是否严重不良事件",
+          "examples": [
+            {
+              "value": "false"
+            }
+          ]
+        },
+        "relationship": {
+          "description": "与试验用药相关性",
+          "comments": "使用受控词表，不要自由文本",
+          "any_of": [
+            {
+              "range": "AERelationship"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ],
+          "recommended": true
+        },
+        "outcome": {
+          "description": "转归",
+          "any_of": [
+            {
+              "range": "AEOutcome"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "action_taken": {
+          "range": "string",
+          "description": "对试验用药采取的措施"
+        },
+        "schema_version": {
+          "range": "string",
+          "description": "写入本行的 schema 版本"
+        },
+        "validator_version": {
+          "range": "string",
+          "description": "写入本行的校验器版本"
+        },
+        "template_version": {
+          "range": "string",
+          "description": "写入本行的 EDC 模板版本"
+        }
+      },
+      "enums_used": [
+        "AEGrade",
+        "AEOutcome",
+        "AERelationship",
+        "NullValueMenu"
+      ]
+    },
+    "LaboratoryResult": {
+      "name": "LaboratoryResult",
+      "description": "单条实验室结果",
+      "attributes": {
+        "subject_number": {
+          "range": "string",
+          "required": true,
+          "description": "受试者编号",
+          "comments": "与访视、检验项目一起构成导入去重键的一部分",
+          "examples": [
+            {
+              "value": "001-099"
+            }
+          ],
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._/-]{0,49}$"
+        },
+        "test_name": {
+          "range": "string",
+          "required": true,
+          "description": "检验项目名称",
+          "comments": "使用中心实验室报告的标准名（如 ALT），不要写自由描述",
+          "examples": [
+            {
+              "value": "ALT"
+            }
+          ]
+        },
+        "test_code": {
+          "range": "string",
+          "description": "检验项目编码（如 LOINC），可选"
+        },
+        "value": {
+          "description": "数值结果；缺失时必须给出受控缺失原因",
+          "comments": "数字不要带千分位以外的文字；低于定量限请用缺失语义或单独备注",
+          "examples": [
+            {
+              "value": "55"
+            }
+          ],
+          "any_of": [
+            {
+              "range": "float"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ],
+          "recommended": true,
+          "minimum_value": "-1.0e9",
+          "maximum_value": "1.0e9"
+        },
+        "unit": {
+          "description": "单位",
+          "comments": "优先使用中心实验室单位；跨次提交保持一致",
+          "examples": [
+            {
+              "value": "U/L"
+            }
+          ],
+          "any_of": [
+            {
+              "range": "LabUnit"
+            },
+            {
+              "range": "string"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ],
+          "recommended": true
+        },
+        "reference_low": {
+          "range": "float",
+          "description": "参考值下限"
+        },
+        "reference_high": {
+          "range": "float",
+          "description": "参考值上限"
+        },
+        "visit_name": {
+          "range": "string",
+          "recommended": true,
+          "description": "访视名称",
+          "examples": [
+            {
+              "value": "第4周"
+            }
+          ]
+        },
+        "cs_flag": {
+          "description": "临床意义判定",
+          "any_of": [
+            {
+              "range": "ClinicalSignificance"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "grade": {
+          "description": "CTCAE 分级（可由引擎回填）",
+          "any_of": [
+            {
+              "range": "AEGrade"
+            },
+            {
+              "range": "NullValueMenu"
+            }
+          ]
+        },
+        "schema_version": {
+          "range": "string"
+        },
+        "validator_version": {
+          "range": "string"
+        },
+        "template_version": {
+          "range": "string"
+        }
+      },
+      "enums_used": [
+        "AEGrade",
+        "ClinicalSignificance",
+        "LabUnit",
+        "NullValueMenu"
+      ]
+    }
+  }
+}

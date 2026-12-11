@@ -1,0 +1,235 @@
+/* ===== AI-KG Global Styles Entry ===== */
+
+/* 导入设计 Token */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import './tokens.css';
+@import './workspace.css';
+
+/* ==========================================
+   Base Reset & Global Styles
+   ========================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 14px;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--aikg-font-body);
+  font-size: var(--aikg-text-base);
+  font-weight: var(--aikg-font-weight-normal);
+  line-height: var(--aikg-line-height-base);
+  color: var(--aikg-text-primary);
+  background-color: var(--aikg-bg);
+  overflow-x: hidden;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ==========================================
+   Typography
+   ========================================== */
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--aikg-heading-weight);
+  color: var(--aikg-text-primary);
+  line-height: var(--aikg-line-height-xl);
+}
+
+h1 { font-size: var(--aikg-text-3xl); line-height: var(--aikg-line-height-2xl); }
+h2 { font-size: var(--aikg-text-2xl); line-height: var(--aikg-line-height-2xl); }
+h3 { font-size: var(--aikg-text-xl); line-height: var(--aikg-line-height-xl); }
+h4 { font-size: var(--aikg-text-lg); line-height: var(--aikg-line-height-xl); }
+h5 { font-size: var(--aikg-text-base); line-height: var(--aikg-line-height-lg); }
+
+p {
+  margin-bottom: var(--aikg-space-4);
+}
+
+a {
+  color: var(--aikg-primary);
+  text-decoration: none;
+  transition: var(--aikg-transition-colors);
+}
+
+a:hover {
+  color: var(--aikg-primary-hover);
+}
+
+a:active {
+  color: var(--aikg-primary-hover);
+}
+
+code {
+  font-family: var(--aikg-font-mono);
+  font-size: 0.9em;
+  padding: var(--aikg-padding-xs) var(--aikg-padding-sm);
+  background-color: var(--aikg-border-light);
+  border-radius: var(--aikg-radius-sm);
+}
+
+pre {
+  font-family: var(--aikg-font-mono);
+  background-color: var(--aikg-border-light);
+  padding: var(--aikg-padding-md);
+  border-radius: var(--aikg-radius-md);
+  overflow-x: auto;
+}
+
+/* ==========================================
+   Ant Design Overrides
+   ========================================== */
+
+/* Structural overrides only. Interactive states come from ConfigProvider. */
+.ant-card {
+  box-shadow: var(--aikg-shadow-sm);
+}
+
+.ant-menu-inline, .ant-menu-vertical {
+  border-inline-end: 0 !important;
+}
+
+.ant-table-wrapper {
+  min-width: 0;
+}
+
+.ant-table-content {
+  overflow-x: auto;
+}
+
+.ant-statistic-content {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.025em;
+}
+
+.ant-statistic-content-prefix {
+  margin-inline-end: 12px;
+  font-size: 22px;
+}
+
+.ant-form-item-label > label {
+  font-weight: 500;
+}
+
+@theme inline {
+  --color-muted: var(--aikg-text-secondary);
+  --color-subtle: var(--aikg-text-tertiary);
+  --color-default: var(--aikg-bg);
+  --color-surface: var(--aikg-surface-card);
+  --text-xs: var(--aikg-text-xs);
+  --text-sm: var(--aikg-text-sm);
+  --text-base: var(--aikg-text-base);
+  --text-lg: var(--aikg-text-lg);
+  --text-xl: var(--aikg-text-xl);
+}
+
+@layer base {
+  *, ::before, ::after { border-color: var(--aikg-border); }
+}
+
+/* ==========================================
+   Animation Keyframes
+   ========================================== */
+
+@keyframes aikg-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes aikg-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes aikg-slide-up {
+  from { transform: translateY(8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes aikg-slide-down {
+  from { transform: translateY(-8px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes aikg-scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes aikg-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes aikg-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ==========================================
+   Animation Classes
+   ========================================== */
+
+.animate-fade-in {
+  animation: aikg-fade-in var(--aikg-duration-normal) var(--aikg-motion-ease);
+}
+
+.animate-slide-up {
+  animation: aikg-slide-up var(--aikg-duration-slow) var(--aikg-motion-ease-out);
+}
+
+.animate-slide-down {
+  animation: aikg-slide-down var(--aikg-duration-slow) var(--aikg-motion-ease-out);
+}
+
+.animate-scale-in {
+  animation: aikg-scale-in var(--aikg-duration-normal) var(--aikg-motion-ease-out);
+}
+
+.animate-spin {
+  animation: aikg-spin var(--aikg-duration-slow) var(--aikg-ease-linear) infinite;
+}
+
+.animate-pulse {
+  animation: aikg-pulse var(--aikg-duration-slowest) var(--aikg-ease-in-out) infinite;
+}
+
+/* ==========================================
+   Focus Visible Styles
+   ========================================== */
+
+:focus-visible {
+  outline: 2px solid var(--aikg-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   Print Styles
+   ========================================== */
+
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}

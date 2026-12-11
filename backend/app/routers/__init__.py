@@ -1,0 +1,16 @@
+from app.routers.notebook import router as notebook_router
+from app.routers.document import router as document_router
+from app.routers.chat import router as chat_router
+from app.routers.ai import router as ai_router
+from app.routers.annotation import router as annotation_router
+from app.routers.handover import router as handover_router
+from app.routers.completeness import router as completeness_router
+from app.routers.literature import router as literature_router
+from app.routers.wiki import router as wiki_router
+from app.routers.monitoring import router as monitoring_router
+from app.routers.audio import router as audio_router
+from app.routers.writing import router as writing_router
+from app.routers.competitor import router as competitor_router
+from app.routers.audit import router as audit_router
+from app.routers.search import router as search_router
+from app.routers.runtime import router as runtime_router

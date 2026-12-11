@@ -1,0 +1,145 @@
+id: https://medical-science.local/linkml/clinical_core
+name: clinical_core
+description: 临床试验共享类型、缺失值语义与受控词表。本文件是数据字典真相源，不落地 MedDRA 词典内容。
+version: 0.1.0
+license: proprietary
+
+prefixes:
+  linkml: https://w3id.org/linkml/
+  NCIT: http://purl.obolibrary.org/obo/NCIT_
+  GENEPIO: http://purl.obolibrary.org/obo/GENEPIO_
+  meddra: https://www.meddra.org/
+
+default_prefix: clinical
+default_range: string
+
+imports:
+  - linkml:types
+
+enums:
+  NullValueMenu:
+    description: 缺失值必须受控，禁止用空字符串表达不同语义
+    permissible_values:
+      Not Applicable:
+        meaning: GENEPIO:0001619
+        description: 不适用（如男性无妊娠史）
+      Not Collected:
+        meaning: GENEPIO:0001620
+        description: 应当采集但中心未采集
+      Not Provided:
+        meaning: GENEPIO:0001668
+        description: 申办方或来源未提供
+      Missing:
+        meaning: GENEPIO:0001618
+        description: 缺失且原因不明
+      Restricted Access:
+        meaning: GENEPIO:0001810
+        description: 受限访问（如盲态）
+
+  AEGrade:
+    description: CTCAE 严重程度分级（取值，非全量 CTCAE 词条）
+    permissible_values:
+      "1":
+        description: Grade 1 轻度
+        meaning: NCIT:C41338
+      "2":
+        description: Grade 2 中度
+        meaning: NCIT:C41337
+      "3":
+        description: Grade 3 重度
+        meaning: NCIT:C41336
+      "4":
+        description: Grade 4 危及生命
+        meaning: NCIT:C41335
+      "5":
+        description: Grade 5 死亡
+        meaning: NCIT:C48275
+
+  AERelationship:
+    description: 与试验用药的相关性
+    permissible_values:
+      definite: { description: 肯定相关 }
+      probable: { description: 很可能相关 }
+      possible: { description: 可能相关 }
+      unlikely: { description: 不太可能相关 }
+      not_related: { description: 无关 }
+
+  AEOutcome:
+    description: 不良事件转归
+    permissible_values:
+      recovered: { description: 已恢复 }
+      recovering: { description: 恢复中 }
+      not_recovered: { description: 未恢复 }
+      fatal: { description: 死亡 }
+      unknown: { description: 未知 }
+
+  ClinicalSignificance:
+    description: 实验室结果临床意义
+    permissible_values:
+      CS: { description: 有临床意义 }
+      NCS: { description: 无临床意义 }
+
+  LabUnit:
+    description: 常见实验室单位（可扩展）
+    permissible_values:
+      U/L: { description: 酶活性单位每升 }
+      IU/L: { description: 国际单位每升 }
+      g/L: { description: 克每升 }
+      g/dL: { description: 克每分升 }
+      "10^9/L": { description: 10 的 9 次方每升 }
+      umol/L: { description: 微摩尔每升 }
+      mmol/L: { description: 毫摩尔每升 }
+      mg/dL: { description: 毫克每分升 }
+
+  ICSRSeriousness:
+    permissible_values:
+      non_serious: { description: 非严重 }
+      serious: { description: 严重 }
+
+  ICSRCausality:
+    permissible_values:
+      certain: { description: 肯定有关 }
+      probable: { description: 很可能有关 }
+      possible: { description: 可能有关 }
+      unlikely: { description: 可能无关 }
+      conditional: { description: 有条件的 }
+      unassessable: { description: 无法评价 }
+      not_related: { description: 无关 }
+
+  ICSRExpectedness:
+    permissible_values:
+      expected: { description: 预期 }
+      unexpected: { description: 非预期 }
+
+  ICSROutcome:
+    permissible_values:
+      recovered: { description: 已恢复 }
+      recovering: { description: 恢复中 }
+      not_recovered: { description: 未恢复 }
+      fatal: { description: 死亡 }
+      unknown: { description: 未知 }
+
+classes:
+  ProvenanceStamp:
+    description: 导入/校验后写入的模板与校验器版本锚点
+    attributes:
+      schema_id:
+        range: string
+        required: true
+      schema_version:
+        range: string
+        required: true
+        comments: 对应 LinkML schema 的 version
+        examples:
+          - value: "0.1.0"
+      validator_version:
+        range: string
+        required: true
+        examples:
+          - value: "0.1.0"
+      template_version:
+        range: string
+        required: true
+        comments: EDC Listing 模板语义化版本（X=布局，Y=字段，Z=词表）
+        examples:
+          - value: "listing-1.0.0"

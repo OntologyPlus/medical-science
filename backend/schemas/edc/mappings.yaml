@@ -1,0 +1,180 @@
+version: listing-1.1.0
+description: >
+  一个内部模型到多套 EDC 列名的声明式映射。
+  新增厂商 = 增加一份 format，不改解析代码。
+  Rave/InForm/Viedoc 为虚拟列名映射，不能替代厂商认证接口。
+
+formats:
+  rave:
+    virtual: true
+    indicators: [Subject, Site, Study]
+    field_mapping:
+      source_record_id: &ae_source_id [source_record_id, ae_record_id, record_id, ae_id, AESEQ]
+      exposure_record_id: &ex_source_id [exposure_record_id, ex_record_id, EXSEQ]
+      ae_end_date: &ae_end_date [ae_end_date, end_date, AEENDTC, AEEndDate, AE结束日期]
+      action_taken: &ae_action [action_taken, AEACN, 处置]
+      outcome: &ae_outcome [outcome, AEOUT, 转归]
+      serious_criteria: &ae_serious_criteria [serious_criteria, serious_criterion, 严重性标准]
+      ae_onset_date: [ae_onset_date, onset_date, AESTDTC, AEStartDate, AE发生日期]
+      onset_precision: [onset_precision, AE发生日期精度]
+      worsened_at: [worsened_at, AEWORSDTC, AE加重日期]
+      exposure_start_date: [exposure_start_date, EXSTDTC, ActualDoseStart, 实际给药开始日期]
+      exposure_end_date: [exposure_end_date, EXENDTC, ActualDoseEnd, 实际末次给药日期]
+      reference_low: [reference_low, LBSTNRLO, 下限, 正常下限]
+      reference_high: [reference_high, LBSTNRHI, 上限, 正常上限]
+      subject_number: [Subject, SubjectId, SubjectNumber, Subj]
+      visit_name: [Visit, VisitName, Event, EventName]
+      visit_date: [VisitDate, VisitDT, EventDate]
+      test_name: [TestName, Parameter, LabTest]
+      value: [Value, Result, LabResult]
+      unit: [Unit, Units, LabUnit]
+      ae_name: [AETERM, AEName, AE]
+      meddra_pt: [AEDECOD, AEPT, MedDRA_PT]
+      meddra_soc: [AEBODSYS, AESOC, MedDRA_SOC]
+      severity_grade: [AETOXGR, AESEV, AEGrade]
+      arm_group: [ARM, ArmGroup, TreatmentGroup, TRT01P]
+      endpoint_name: [EndpointName, EfficacyParameter]
+      record_type: [RecordType, Domain, Form]
+      planned_date: [PlanDate, VisitPlanDT, SVSTDTC]
+      visit_number: [VisitNum, VISITNUM]
+      age: [Age, AGE]
+      gender: [Sex, SEX, Gender]
+      is_sae: [AESER, SAE]
+      relationship: [AEREL, Relationship]
+      cs_flag: [LBNRIND, CSFlag]
+      site_number: [Site, SiteNumber, SITEID]
+      cm_name: [CMTRT, CMDECOD]
+      mh_name: [MHTERM]
+
+  inform:
+    virtual: true
+    indicators: [CRF, Form, Site]
+    field_mapping:
+      source_record_id: *ae_source_id
+      exposure_record_id: *ex_source_id
+      ae_end_date: *ae_end_date
+      action_taken: *ae_action
+      outcome: *ae_outcome
+      serious_criteria: *ae_serious_criteria
+      ae_onset_date: [ae_onset_date, onset_date, AESTDTC, AEStartDate, AE发生日期]
+      onset_precision: [onset_precision, AE发生日期精度]
+      worsened_at: [worsened_at, AEWORSDTC, AE加重日期]
+      exposure_start_date: [exposure_start_date, EXSTDTC, ActualDoseStart, 实际给药开始日期]
+      exposure_end_date: [exposure_end_date, EXENDTC, ActualDoseEnd, 实际末次给药日期]
+      reference_low: [reference_low, LBSTNRLO, 下限, 正常下限]
+      reference_high: [reference_high, LBSTNRHI, 上限, 正常上限]
+      subject_number: [Subject, PatientId, Patient]
+      visit_name: [Visit, VisitName, Timepoint]
+      visit_date: [VisitDate, Date]
+      test_name: [TestName, Parameter]
+      value: [Value, Result]
+      unit: [Unit]
+      ae_name: [AEName, AETERM]
+      meddra_pt: [AEDECOD, AEPT]
+      meddra_soc: [AEBODSYS, AESOC]
+      severity_grade: [AESEV, AEGrade]
+      arm_group: [ARM, TreatmentGroup]
+      endpoint_name: [EndpointName]
+      record_type: [RecordType, Domain]
+      planned_date: [PlanDate]
+      visit_number: [VisitNum]
+      age: [Age]
+      gender: [Sex, Gender]
+      is_sae: [AESER, SAE]
+      relationship: [AEREL]
+      cs_flag: [CSFlag]
+      site_number: [Site, SiteNumber]
+
+  viedoc:
+    virtual: true
+    indicators: [ViDoc, VisitName, SubjectId]
+    field_mapping:
+      source_record_id: *ae_source_id
+      exposure_record_id: *ex_source_id
+      ae_end_date: *ae_end_date
+      action_taken: *ae_action
+      outcome: *ae_outcome
+      serious_criteria: *ae_serious_criteria
+      ae_onset_date: [ae_onset_date, onset_date, AESTDTC, AEStartDate, AE发生日期]
+      onset_precision: [onset_precision, AE发生日期精度]
+      worsened_at: [worsened_at, AEWORSDTC, AE加重日期]
+      exposure_start_date: [exposure_start_date, EXSTDTC, ActualDoseStart, 实际给药开始日期]
+      exposure_end_date: [exposure_end_date, EXENDTC, ActualDoseEnd, 实际末次给药日期]
+      reference_low: [reference_low, LBSTNRLO, 下限, 正常下限]
+      reference_high: [reference_high, LBSTNRHI, 上限, 正常上限]
+      subject_number: [SubjectId, Subject, PatientId]
+      visit_name: [VisitName, Visit, Timepoint]
+      visit_date: [VisitDate, Date]
+      test_name: [TestName, Parameter]
+      value: [Value, Result]
+      unit: [Unit]
+      ae_name: [AEName, AETERM]
+      meddra_pt: [AEDECOD, AEPT]
+      meddra_soc: [AEBODSYS, AESOC]
+      severity_grade: [AESEV, AEGrade]
+      arm_group: [ARM, TreatmentGroup]
+      endpoint_name: [EndpointName]
+      record_type: [RecordType]
+      planned_date: [PlanDate]
+      visit_number: [VisitNum]
+      age: [Age]
+      gender: [Sex, Gender]
+      is_sae: [AESER]
+      relationship: [AEREL]
+      cs_flag: [CSFlag]
+
+  generic:
+    virtual: false
+    indicators: []
+    field_mapping:
+      source_record_id: *ae_source_id
+      exposure_record_id: *ex_source_id
+      ae_end_date: *ae_end_date
+      action_taken: *ae_action
+      outcome: *ae_outcome
+      serious_criteria: *ae_serious_criteria
+      ae_onset_date: [ae_onset_date, onset_date, AESTDTC, AEStartDate, AE发生日期]
+      onset_precision: [onset_precision, AE发生日期精度]
+      worsened_at: [worsened_at, AEWORSDTC, AE加重日期]
+      exposure_start_date: [exposure_start_date, EXSTDTC, ActualDoseStart, 实际给药开始日期]
+      exposure_end_date: [exposure_end_date, EXENDTC, ActualDoseEnd, 实际末次给药日期]
+      reference_low: [reference_low, LBSTNRLO, 下限, 正常下限]
+      reference_high: [reference_high, LBSTNRHI, 上限, 正常上限]
+      subject_number:
+        - subject_number
+        - subject_id
+        - patient_id
+        - patient_number
+        - Subject
+        - 受试者编号
+        - 受试者
+      visit_name: [visit_name, visit, timepoint, 访视, 访视名称]
+      visit_date: [visit_date, date, actual_date, 访视日期, 实际日期]
+      planned_date: [planned_date, plan_date, 计划日期]
+      visit_number: [visit_number, visit_num, 访视序号]
+      test_name: [test_name, test, parameter, 检查项目, 检验项目]
+      value: [value, result, 结果, 数值]
+      unit: [unit, units, 单位]
+      ae_name: [ae_name, ae_term, ae, 不良事件, AE名称]
+      meddra_pt: [meddra_pt, ae_pt, PT]
+      meddra_soc: [meddra_soc, ae_soc, SOC]
+      severity_grade: [severity_grade, ae_grade, grade, 分级, 严重程度]
+      arm_group: [arm_group, arm, treatment_group, treatment, 分组, 治疗组]
+      endpoint_name: [endpoint_name, endpoint, 疗效指标]
+      record_type: [record_type, domain, 记录类型]
+      age: [age, 年龄]
+      gender: [gender, sex, 性别]
+      is_sae: [is_sae, sae, 是否SAE]
+      relationship: [relationship, aerel, 相关性]
+      cs_flag: [cs_flag, cs, 临床意义]
+      site_number: [site_number, site, 中心编号, SITEID]
+      cm_name: [cm_name, cmdecod, conmed, 合并用药]
+      mh_name: [mh_name, mhterm, 病史, 既往病史]
+      mh_category: [mh_category, mhcatt, 病史类别]
+      dose: [dose, exdose, 剂量]
+      route: [route, exroute, 给药途径]
+      frequency: [frequency, cmdosfrq, 频次]
+      indication: [indication, cminhdc, 适应症]
+      ongoing: [ongoing, mhongoing, 是否持续]
+      dose_changed: [dose_changed, 剂量调整]
+      change_reason: [change_reason, 调整原因]
